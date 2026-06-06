@@ -1,0 +1,44 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{% block title %}Field Service Engineer Portfolio{% endblock %}</title>
+<link rel="stylesheet" href="{% static 'portfolio/css/main.css' %}">
+{% block extra_head %}{% endblock %}
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <a class="nav-brand" href="{% url 'home' %}">JOHN <em>MWANGI</em></a>
+    <ul class="nav-links">
+      <li><a href="{% url 'home' %}" {% if request.resolver_match.url_name == 'home' %}class="active"{% endif %}>Home</a></li>
+      <li><a href="{% url 'troubleshooting' %}" {% if request.resolver_match.url_name == 'troubleshooting' %}class="active"{% endif %}>Diagnostics</a></li>
+      <li><a href="{% url 'rebuilds' %}" {% if request.resolver_match.url_name == 'rebuilds' %}class="active"{% endif %}>Rebuilds</a></li>
+      <li><a href="{% url 'commissioning' %}" {% if request.resolver_match.url_name == 'commissioning' %}class="active"{% endif %}>Commissioning</a></li>
+      <li><a href="{% url 'contact' %}" {% if request.resolver_match.url_name == 'contact' %}class="active"{% endif %}>Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+{% block content %}{% endblock %}
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-name">JOHN MWANGI</div>
+    <div class="footer-text">Cat Field Service Engineer · Heavy Equipment &amp; Powertrain Specialist</div>
+    <div class="footer-links">
+      <a href="{% url 'home' %}">Home</a>
+      <a href="{% url 'troubleshooting' %}">Diagnostics</a>
+      <a href="{% url 'rebuilds' %}">Rebuilds</a>
+      <a href="{% url 'commissioning' %}">Commissioning</a>
+      <a href="{% url 'contact' %}">Contact</a>
+    </div>
+  </div>
+</footer>
+
+{% block extra_js %}{% endblock %}
+</body>
+</html>

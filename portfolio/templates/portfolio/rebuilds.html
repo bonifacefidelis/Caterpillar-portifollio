@@ -1,0 +1,66 @@
+{% extends 'portfolio/base.html' %}
+{% load dict_extras %}
+{% block title %}Component Overhauls — John Mwangi{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <div class="ph-inner">
+    <div class="ph-eyebrow">Module B</div>
+    <div class="ph-title">Component Overhaul Gallery</div>
+    <div class="ph-sub">Precision bench work to Cat dealer tolerances. Critical measurements and torque specifications documented for every rebuild.</div>
+  </div>
+</div>
+
+<div class="sec-tabs">
+  <div class="sec-tabs-inner">
+    {% for code, label in tab_labels.items %}
+    <a href="?tab={{ code }}" class="stab {% if active_tab == code %}active{% endif %}">{{ label }}</a>
+    {% endfor %}
+  </div>
+</div>
+
+<main>
+  <div class="cc-banner">
+    <div class="cc-label">Contamination Control Standard</div>
+    <div class="cc-text">All component rebuilds performed under Cat ISO contamination control guidelines. Parts cleaned in ISO-compliant fluid, bagged until moment of installation. Target cleanliness: ISO 16/14/11 on hydraulic systems.</div>
+  </div>
+
+  {% if specs %}
+  <div class="rbh">
+    <div class="rbh-label">
+      {% if active_tab == 'engines' %}Section 1{% elif active_tab == 'trans' %}Section 2{% else %}Section 3{% endif %}
+    </div>
+    <div class="rbh-title">{{ tab_labels|dict_get:active_tab }}</div>
+    <div class="rbh-sub">
+      {% if active_tab == 'engines' %}In-frame and out-of-frame overhauls to Cat factory specifications. All critical measurements recorded on Cat-approved rebuild documentation sheets.
+      {% elif active_tab == 'trans' %}Planetary pack overhauls and countershaft assemblies. Clutch pack clearances measured at three points per pack and cross-checked with Cat dealer parts system before sign-off.
+      {% else %}Variable displacement axial piston and fixed gear pump rebuilds. Strict ISO contamination control maintained throughout.{% endif %}
+    </div>
+  </div>
+
+  <div class="spec-pair">
+  {% for spec in specs %}
+    <div class="spec-block">
+      <div class="sb-title">{{ spec.title }}</div>
+      <div class="sb-sub">{{ spec.subtitle }}</div>
+      {% if spec.specs %}
+      <table class="spec-table">
+        {% for row in spec.specs %}
+        <tr><td>{{ row.key }}</td><td>{{ row.value }}</td></tr>
+        {% endfor %}
+      </table>
+      {% endif %}
+      {% if spec.note %}<div class="spec-note">{{ spec.note }}</div>{% endif %}
+    </div>
+    {% if forloop.counter|divisibleby:2 and not forloop.last %}
+  </div>
+  <div class="spec-pair">
+    {% endif %}
+  {% endfor %}
+  </div>
+
+  {% else %}
+  <p style="color:var(--cat-muted);font-size:14px;">No specs found. Add them via the <a href="/admin/" style="color:var(--cat-yellow)">admin panel</a>.</p>
+  {% endif %}
+</main>
+{% endblock %}

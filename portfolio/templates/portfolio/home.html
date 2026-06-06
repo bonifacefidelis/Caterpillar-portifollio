@@ -1,0 +1,114 @@
+{% extends 'portfolio/base.html' %}
+{% block title %}Cat Field Service Engineer — John Mwangi{% endblock %}
+
+{% block content %}
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-bg">CAT</div>
+  <div class="hero-inner">
+    <div class="eyebrow">Cat Certified Field Service Engineer</div>
+    <h1 class="hero-h">Heavy Equipment<br>&amp; Powertrain<br>Specialist</h1>
+    <p class="hero-sub">Advanced diagnostics, precision component rebuilds, and full-machine field commissioning across Cat excavators, dozers, graders, and generator sets.</p>
+    <div class="hero-actions">
+      <a href="{% url 'troubleshooting' %}" class="btn-primary">View Diagnostic Logs →</a>
+      <a href="{% url 'contact' %}" class="btn-outline">Download Resume</a>
+    </div>
+    <div class="metrics">
+      <div class="metric">
+        <div class="m-label">Field Service Hours</div>
+        <div class="m-value">5,000+</div>
+        <div class="m-sub">Across Cat equipment range</div>
+      </div>
+      <div class="metric">
+        <div class="m-label">Contamination Control</div>
+        <div class="m-value">100%</div>
+        <div class="m-sub">ISO compliance on all builds</div>
+      </div>
+      <div class="metric">
+        <div class="m-label">Warranty Comebacks</div>
+        <div class="m-value">Zero</div>
+        <div class="m-sub">On completed overhauls</div>
+      </div>
+      <div class="metric">
+        <div class="m-label">Equipment Range</div>
+        <div class="m-value">D6–D11</div>
+        <div class="m-sub">320 to 395 · 4.4 to 4000 kVA</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- COMPETENCIES -->
+<section class="section">
+  <div class="section-inner">
+    <div class="sh"><span class="sh-label">Explore</span><span class="sh-title">Core Competency Areas</span></div>
+    <div class="comp-grid">
+      <a href="{% url 'troubleshooting' %}" class="comp-card">
+        <div class="comp-num">01</div>
+        <div class="comp-title">Advanced Diagnostics</div>
+        <div class="comp-desc">Root-cause analysis case studies across excavators, dozers, motor graders, and generator sets. Electronic troubleshooting using Cat ET, SIS 2.0, and CAN data link analysis.</div>
+        <div class="comp-link">Open Diagnostic Log →</div>
+      </a>
+      <a href="{% url 'rebuilds' %}" class="comp-card">
+        <div class="comp-num">02</div>
+        <div class="comp-title">Component Overhauls</div>
+        <div class="comp-desc">Precision bench work to Cat dealer tolerances. Engines (C9–C175), planetary transmissions, and main hydraulic pumps — with critical measurements and torque specs documented.</div>
+        <div class="comp-link">View Tolerance Specs →</div>
+      </a>
+      <a href="{% url 'commissioning' %}" class="comp-card">
+        <div class="comp-num">03</div>
+        <div class="comp-title">Field Commissioning</div>
+        <div class="comp-desc">Ground-up field assembly of large Cat machines arriving in freight configuration. Rigging, line boring, track tensioning, and full PDI software commissioning.</div>
+        <div class="comp-link">See Projects →</div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section class="section">
+  <div class="section-inner">
+    <div class="sh"><span class="sh-label">Background</span><span class="sh-title">Experience Timeline</span></div>
+    <div class="xp-timeline">
+      <div class="xp-item">
+        <div class="xp-dot"></div>
+        <div class="xp-period">2021 – Present</div>
+        <div class="xp-role">Senior Field Service Engineer</div>
+        <div class="xp-org">Cat Authorised Dealer — East Africa Region</div>
+        <div class="xp-body">Lead engineer for major machine commissioning, complex electronic diagnostics, and warranty-level component overhauls. Responsible for contamination control compliance and PDI sign-off on all large iron deliveries.</div>
+      </div>
+      <div class="xp-item">
+        <div class="xp-dot"></div>
+        <div class="xp-period">2018 – 2021</div>
+        <div class="xp-role">Field Service Technician</div>
+        <div class="xp-org">Cat Authorised Dealer — Mining Division</div>
+        <div class="xp-body">Specialised in hydraulic system troubleshooting and powertrain rebuilds for mining-scale equipment. Regular use of Cat ET for active diagnostics, calibrations, and product link commissioning.</div>
+      </div>
+      <div class="xp-item">
+        <div class="xp-dot"></div>
+        <div class="xp-period">2015 – 2018</div>
+        <div class="xp-role">Mechanical Technician</div>
+        <div class="xp-org">Heavy Equipment Workshop — East Africa</div>
+        <div class="xp-body">Bench overhaul work on engines (C9–C15), transmission planetary packs, and hydraulic pumps. Developed strict adherence to Cat contamination control standards and SIS 2.0 documentation practices.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CERTIFICATIONS -->
+<section class="section">
+  <div class="section-inner">
+    <div class="sh"><span class="sh-label">Credentials</span><span class="sh-title">Tools &amp; Certifications</span></div>
+    <div class="cert-row">
+      <span class="cert cert-y">Cat Electronic Technician (ET)</span>
+      <span class="cert cert-y">SIS 2.0 Service Information System</span>
+      <span class="cert cert-y">Product Link / VisionLink</span>
+      <span class="cert">ISO Contamination Control</span>
+      <span class="cert">PDI Certification</span>
+      <span class="cert">J1939 CAN Diagnostics</span>
+      <span class="cert">Crane &amp; Rigging Safety</span>
+      <span class="cert">Line Boring</span>
+    </div>
+  </div>
+</section>
+{% endblock %}

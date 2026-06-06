@@ -1,0 +1,143 @@
+{% extends 'portfolio/base.html' %}
+{% block title %}Contact — John Mwangi{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <div class="ph-inner">
+    <div class="ph-eyebrow">Available for Cat Dealer Opportunities</div>
+    <div class="ph-title">Get In Touch</div>
+    <div class="ph-sub">Open to field service engineer positions across Cat dealership networks. Available for relocation and fly-in/fly-out arrangements.</div>
+  </div>
+</div>
+
+<main>
+  {% if messages %}
+  {% for message in messages %}
+  <div class="alert-success">{{ message }}</div>
+  {% endfor %}
+  {% endif %}
+
+  <div class="contact-layout">
+    <!-- LEFT: Info -->
+    <div class="col-left">
+      <div class="cl-title">Contact Details</div>
+      <div class="cl-sub">Reach out directly or send a message via the form.</div>
+
+      <div class="info-row">
+        <div class="ir-label">Name</div>
+        <div class="ir-val">John Mwangi</div>
+      </div>
+      <div class="info-row">
+        <div class="ir-label">Location</div>
+        <div class="ir-val">East Africa Region</div>
+        <div class="ir-sub">Open to relocation · FIFO arrangements considered</div>
+      </div>
+      <div class="info-row">
+        <div class="ir-label">Email</div>
+        <div class="ir-val">john.mwangi@email.com</div>
+      </div>
+      <div class="info-row">
+        <div class="ir-label">Phone / WhatsApp</div>
+        <div class="ir-val">+254 700 000 000</div>
+      </div>
+      <div class="info-row">
+        <div class="ir-label">Availability</div>
+        <div class="ir-val">Immediately Available</div>
+        <div class="ir-sub">Field service / workshop / senior technician roles</div>
+      </div>
+
+      <div class="cta-stack">
+        <a href="#" class="btn-cta btn-yellow">⬇ Download Full Resume (PDF)</a>
+        <a href="https://linkedin.com" target="_blank" class="btn-cta btn-border">LinkedIn Profile →</a>
+      </div>
+    </div>
+
+    <!-- RIGHT: Django Form -->
+    <div class="col-right">
+      <div class="form-title">Send a Message</div>
+      <div class="form-sub">For recruitment enquiries, dealer networking, or technical discussions.</div>
+
+      <form method="post" novalidate>
+        {% csrf_token %}
+        {% for field in form %}
+        <div class="form-row">
+          <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+          {{ field }}
+          {% if field.errors %}
+          <div class="form-errors">{{ field.errors|join:", " }}</div>
+          {% endif %}
+        </div>
+        {% endfor %}
+        <button type="submit" class="form-submit">Send Message →</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- SKILLS GRID -->
+  <div class="skills-section">
+    <div class="sh"><span class="sh-label">Summary</span><span class="sh-title">Core Skills &amp; Capabilities</span></div>
+    <div class="skills-grid">
+      <div class="skill-cell">
+        <div class="sc-label">Diagnostic Tools</div>
+        <div class="sc-items">
+          <span class="sc-item">Cat Electronic Technician (ET)</span>
+          <span class="sc-item">SIS 2.0 Service Information System</span>
+          <span class="sc-item">Product Link / VisionLink</span>
+          <span class="sc-item">J1939 CAN Bus Diagnostics</span>
+          <span class="sc-item">Hydraulic flow &amp; pressure testing</span>
+        </div>
+      </div>
+      <div class="skill-cell">
+        <div class="sc-label">Component Overhauls</div>
+        <div class="sc-items">
+          <span class="sc-item">Engines: C9, C15, C18, C27, C175</span>
+          <span class="sc-item">Planetary &amp; countershaft transmissions</span>
+          <span class="sc-item">Variable displacement axial piston pumps</span>
+          <span class="sc-item">Fixed gear &amp; vane pumps</span>
+          <span class="sc-item">ISO contamination control certified</span>
+        </div>
+      </div>
+      <div class="skill-cell">
+        <div class="sc-label">Equipment Range</div>
+        <div class="sc-items">
+          <span class="sc-item">Excavators: 320 to 395</span>
+          <span class="sc-item">Track-Type Tractors: D6 to D11</span>
+          <span class="sc-item">Motor Graders: 140M to 24</span>
+          <span class="sc-item">Generator Sets: 4.4 to 4000 kVA</span>
+          <span class="sc-item">Wheel Loaders: 930 to 990</span>
+        </div>
+      </div>
+      <div class="skill-cell">
+        <div class="sc-label">Field Commissioning</div>
+        <div class="sc-items">
+          <span class="sc-item">Crane &amp; rigging safety certification</span>
+          <span class="sc-item">On-site line boring</span>
+          <span class="sc-item">Track tensioning &amp; alignment</span>
+          <span class="sc-item">Pre-Delivery Inspection (PDI) sign-off</span>
+          <span class="sc-item">ECM software flashing</span>
+        </div>
+      </div>
+      <div class="skill-cell">
+        <div class="sc-label">Quality &amp; Safety</div>
+        <div class="sc-items">
+          <span class="sc-item">Zero warranty comebacks</span>
+          <span class="sc-item">ISO 16/14/11 contamination control</span>
+          <span class="sc-item">Torque-angle fastening methods</span>
+          <span class="sc-item">SIS 2.0 rebuild documentation</span>
+          <span class="sc-item">S·O·S oil analysis programme</span>
+        </div>
+      </div>
+      <div class="skill-cell">
+        <div class="sc-label">Experience</div>
+        <div class="sc-items">
+          <span class="sc-item">5,000+ field service hours</span>
+          <span class="sc-item">Cat authorised dealer network</span>
+          <span class="sc-item">Mining &amp; civil construction sectors</span>
+          <span class="sc-item">Remote site &amp; FIFO experience</span>
+          <span class="sc-item">East Africa &amp; regional projects</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+{% endblock %}

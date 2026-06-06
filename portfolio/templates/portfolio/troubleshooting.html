@@ -1,0 +1,61 @@
+{% extends 'portfolio/base.html' %}
+{% block title %}Diagnostic Log — John Mwangi{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <div class="ph-inner">
+    <div class="ph-eyebrow">Module A</div>
+    <div class="ph-title">Diagnostic &amp; Troubleshooting Log</div>
+    <div class="ph-sub">Root-cause analysis case studies structured using the STAR method. Filter by equipment type below.</div>
+  </div>
+</div>
+
+<div class="filter-bar">
+  <div class="filter-inner">
+    <a href="?cat=all" class="ftab {% if active_cat == 'all' %}active{% endif %}">All Equipment</a>
+    {% for code, label in category_choices %}
+    <a href="?cat={{ code }}" class="ftab {% if active_cat == code %}active{% endif %}">{{ label }}</a>
+    {% endfor %}
+  </div>
+</div>
+
+<main>
+  {% if cases %}
+  <div class="case-stack">
+    {% for case in cases %}
+    <div class="star-card">
+      <div class="card-header">
+        <div>
+          <div class="card-model">{{ case.machine_model }}</div>
+          <div class="card-issue">{{ case.issue_title }}</div>
+        </div>
+        <span class="card-badge badge-{{ case.category }}">{{ case.get_category_display }}</span>
+      </div>
+
+      <div class="star-grid">
+        <div class="star-cell"><div class="star-label">Situation</div><div class="star-text">{{ case.situation }}</div></div>
+        <div class="star-cell"><div class="star-label">Task</div><div class="star-text">{{ case.task }}</div></div>
+        <div class="star-cell"><div class="star-label">Action</div><div class="star-text">{{ case.action }}</div></div>
+        <div class="star-cell"><div class="star-label">Result</div><div class="star-text">{{ case.result }}</div></div>
+      </div>
+
+      {% if case.tools_used %}
+      <div class="card-tools">
+        {% for tool in case.tools_used %}
+        <span class="tool-tag">{{ tool }}</span>
+        {% endfor %}
+      </div>
+      {% endif %}
+
+      <div class="result-bar">
+        <div class="rdot"></div>
+        <span class="rtext">{{ case.result_summary }}</span>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+  {% else %}
+  <p style="color:var(--cat-muted);font-size:14px;padding:40px 0;">No cases found for this category. Add them via the <a href="/admin/" style="color:var(--cat-yellow)">admin panel</a>.</p>
+  {% endif %}
+</main>
+{% endblock %}

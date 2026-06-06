@@ -1,0 +1,70 @@
+{% extends 'portfolio/base.html' %}
+{% block title %}Field Commissioning — John Mwangi{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <div class="ph-inner">
+    <div class="ph-eyebrow">Module C</div>
+    <div class="ph-title">Field Assembly &amp; Commissioning</div>
+    <div class="ph-sub">Ground-up field assembly of large Cat machines from shipping configuration to commissioned operation. Project timelines, rigging certifications, and PDI documentation.</div>
+  </div>
+</div>
+
+<div class="cap-strip">
+  <div class="cap-inner">
+    <div class="cap-cell"><div class="cap-label">Rigging &amp; Lifting</div><div class="cap-val">Crane Safety Certified</div></div>
+    <div class="cap-cell"><div class="cap-label">Line Boring</div><div class="cap-val">On-Site Capability</div></div>
+    <div class="cap-cell"><div class="cap-label">PDI Sign-Off</div><div class="cap-val">Authorised Inspector</div></div>
+    <div class="cap-cell"><div class="cap-label">Telematics</div><div class="cap-val">Product Link / VisionLink</div></div>
+  </div>
+</div>
+
+<main>
+  {% if projects %}
+  {% for project in projects %}
+  {% if not forloop.first %}<hr class="proj-divider">{% endif %}
+  <div class="project">
+    <div class="proj-banner">
+      <div>
+        <div class="pb-label">{{ project.label }}</div>
+        <div class="pb-title">{{ project.title }}</div>
+        <div class="pb-sub">{{ project.subtitle }}</div>
+      </div>
+      {% if project.stats %}
+      <div class="proj-stats">
+        {% for stat in project.stats %}
+        <div class="pstat">
+          <span class="pstat-num">{{ stat.num }}</span>
+          <span class="pstat-label">{{ stat.label }}</span>
+        </div>
+        {% endfor %}
+      </div>
+      {% endif %}
+    </div>
+
+    <div class="timeline">
+      {% for phase in project.phases %}
+      <div class="tl-phase">
+        <div class="tl-dot"><span class="tl-step">{{ phase.num }}</span></div>
+        <div class="tl-header">
+          <span class="tl-num">Phase {{ phase.num }}</span>
+          <span class="tl-title">{{ phase.title }}</span>
+        </div>
+        <div class="tl-body">{{ phase.body }}</div>
+        {% if phase.tags %}
+        <div class="tl-details">
+          {% for tag in phase.tags %}
+          <span class="tl-tag">{{ tag }}</span>
+          {% endfor %}
+        </div>
+        {% endif %}
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+  {% endfor %}
+  {% else %}
+  <p style="color:var(--cat-muted);font-size:14px;">No projects yet. Add them via the <a href="/admin/" style="color:var(--cat-yellow)">admin panel</a>.</p>
+  {% endif %}
+</main>
+{% endblock %}
